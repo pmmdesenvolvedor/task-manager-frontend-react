@@ -1,36 +1,127 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Task Manager Frontend React
 
-## Getting Started
+Uma aplicação frontend moderna para gerenciamento de tarefas, desenvolvida com React e Next.js. Oferece uma interface intuitiva para criar, editar, visualizar e gerenciar tarefas, com funcionalidades de autenticação, dashboard com estatísticas e gráficos interativos.
 
-First, run the development server:
+## Funcionalidades
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Autenticação de Usuários**: Login e registro de usuários.
+- **Gerenciamento de Tarefas**: Criar, editar, excluir e visualizar tarefas.
+- **Dashboard Interativo**: Estatísticas, gráficos de barras e linhas para acompanhar o progresso das tarefas.
+- **Filtros e Pesquisa**: Filtrar tarefas por status, prioridade e data.
+- **Interface Responsiva**: Design adaptável para desktop e mobile.
+- **Tema Personalizável**: Suporte a temas claros e escuros.
+- **Testes Automatizados**: Cobertura de testes com Vitest.
+
+## Tecnologias Utilizadas
+
+- **Framework**: [Next.js](https://nextjs.org/) - Framework React para produção.
+- **Linguagem**: [TypeScript](https://www.typescriptlang.org/) - Superset JavaScript com tipagem estática.
+- **Estilização**: [Styled Components](https://styled-components.com/) - Biblioteca para estilos CSS-in-JS.
+- **Estado e Dados**: [React Query](https://tanstack.com/query/latest) - Gerenciamento de estado e cache de dados.
+- **HTTP Client**: [Axios](https://axios-http.com/) - Cliente HTTP para requisições API.
+- **Testes**: [Vitest](https://vitest.dev/) - Framework de testes rápido e moderno.
+- **Gráficos**: [Recharts](https://recharts.org/) - Biblioteca para gráficos em React.
+- **Outros**: ESLint, Prettier, Husky para qualidade de código.
+
+## Instalação
+
+1. **Clone o repositório**:
+
+   ```bash
+   git clone https://github.com/seu-usuario/task-manager-frontend.git
+   cd task-manager-frontend
+   ```
+
+2. **Instale as dependências**:
+
+   ```bash
+   npm install
+   # ou
+   yarn install
+   # ou
+   pnpm install
+   ```
+
+3. **Configure as variáveis de ambiente**:
+   Crie um arquivo `.env.local` na raiz do projeto e adicione as variáveis necessárias (ex: URL da API backend).
+
+4. **Execute o servidor de desenvolvimento**:
+
+   ```bash
+   npm run dev
+   # ou
+   yarn dev
+   # ou
+   pnpm dev
+   ```
+
+   Abra [http://localhost:3000](http://localhost:3000) no navegador para visualizar a aplicação.
+
+## Estrutura do Projeto
+
+```
+src/
+├── app/                    # Páginas e layouts do Next.js App Router
+│   ├── (dashboard)/        # Grupo de rotas do dashboard
+│   ├── fonts/              # Configurações de fontes
+│   ├── login/              # Página de login
+│   └── register/           # Página de registro
+├── components/             # Componentes reutilizáveis
+│   ├── dashboard/          # Componentes do dashboard
+│   ├── layout/             # Componentes de layout (Header, Sidebar)
+│   ├── tasks/              # Componentes relacionados a tarefas
+│   └── ui/                 # Componentes de UI básicos
+├── hooks/                  # Hooks customizados
+├── lib/                    # Utilitários e configurações
+│   ├── api/                # Configurações de API
+│   └── utils.ts            # Funções utilitárias
+├── providers/              # Context Providers
+├── styles/                 # Estilos globais e tema
+├── tests/                  # Arquivos de teste
+└── types/                  # Definições de tipos TypeScript
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Scripts Disponíveis
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `npm run dev` - Inicia o servidor de desenvolvimento.
+- `npm run build` - Constrói a aplicação para produção.
+- `npm run start` - Inicia o servidor de produção.
+- `npm run lint` - Executa o linter ESLint.
+- `npm test` - Executa os testes com Vitest.
+- `npm run test:coverage` - Executa os testes e gera relatório de cobertura.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Testes
 
-## Learn More
+Os testes são escritos com Vitest e incluem testes unitários para componentes e utilitários. Para executar os testes:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm test
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Para visualizar a cobertura de testes:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run test:coverage
+```
 
-## Deploy on Vercel
+## Contribuição
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Contribuições são bem-vindas! Siga estes passos:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Fork o projeto.
+2. Crie uma branch para sua feature (`git checkout -b feature/nova-feature`).
+3. Commit suas mudanças (`git commit -m 'Adiciona nova feature'`).
+4. Push para a branch (`git push origin feature/nova-feature`).
+5. Abra um Pull Request.
+
+## Licença
+
+Este projeto está licenciado sob a [MIT License](LICENSE).
+
+## Contato
+
+Para dúvidas ou sugestões, entre em contato através do [GitHub Issues](https://github.com/seu-usuario/task-manager-frontend/issues).
+
+---
+
+Desenvolvido com Next.js e React.
