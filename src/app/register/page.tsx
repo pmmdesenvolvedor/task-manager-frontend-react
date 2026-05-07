@@ -12,14 +12,16 @@ import { Toast } from "@/components/ui/Toast";
 import { useAuth } from "@/hooks/useAuth";
 import { getErrorMessage } from "@/lib/utils";
 
-const registerSchema = z.object({
-  email: z.string().email("E-mail inválido"),
-  password: z.string().min(6, "Mínimo 6 caracteres"),
-  confirmPassword: z.string(),
-}).refine((d) => d.password === d.confirmPassword, {
-  message: "Senhas não conferem",
-  path: ["confirmPassword"],
-});
+const registerSchema = z
+  .object({
+    email: z.string().email("E-mail inválido"),
+    password: z.string().min(6, "Mínimo 6 caracteres"),
+    confirmPassword: z.string(),
+  })
+  .refine((d) => d.password === d.confirmPassword, {
+    message: "Senhas não conferem",
+    path: ["confirmPassword"],
+  });
 
 type RegisterForm = z.infer<typeof registerSchema>;
 
@@ -34,7 +36,7 @@ const Page = styled.div`
   overflow: hidden;
 
   &::before {
-    content: '';
+    content: "";
     position: absolute;
     top: -20%;
     right: -15%;
@@ -48,7 +50,7 @@ const Page = styled.div`
   }
 
   &::after {
-    content: '';
+    content: "";
     position: absolute;
     bottom: -20%;
     left: -10%;
@@ -83,7 +85,7 @@ const LogoIcon = styled.div`
   width: 56px;
   height: 56px;
   border-radius: ${theme.radii.xl};
-  background: ${theme.gradients.success};
+  background: ${theme.gradients.primary};
   display: flex;
   align-items: center;
   justify-content: center;
@@ -118,13 +120,18 @@ const Divider = styled.p`
   a {
     color: ${theme.colors.primary};
     font-weight: ${theme.typography.fontWeights.medium};
-    &:hover { text-decoration: underline; }
+    &:hover {
+      text-decoration: underline;
+    }
   }
 `;
 
 export default function RegisterPage() {
   const { register: authRegister } = useAuth();
-  const [toast, setToast] = useState<{ msg: string; type: "success" | "error" } | null>(null);
+  const [toast, setToast] = useState<{
+    msg: string;
+    type: "success" | "error";
+  } | null>(null);
 
   const {
     register,
@@ -143,11 +150,26 @@ export default function RegisterPage() {
 
   return (
     <Page>
-      {toast && <Toast message={toast.msg} type={toast.type} onClose={() => setToast(null)} />}
+      {toast && (
+        <Toast
+          message={toast.msg}
+          type={toast.type}
+          onClose={() => setToast(null)}
+        />
+      )}
       <Card>
         <LogoArea>
           <LogoIcon>
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <svg
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="white"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
               <path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2" />
               <circle cx="9" cy="7" r="4" />
               <line x1="19" y1="8" x2="19" y2="14" />
@@ -171,7 +193,7 @@ export default function RegisterPage() {
             id="register-password"
             label="Senha"
             type="password"
-            placeholder="Mínimo 6 caracteres"
+            placeholder="••••••••"
             error={errors.password?.message}
             {...register("password")}
           />
@@ -179,17 +201,22 @@ export default function RegisterPage() {
             id="register-confirm"
             label="Confirmar Senha"
             type="password"
-            placeholder="Repita a senha"
+            placeholder="••••••••"
             error={errors.confirmPassword?.message}
             {...register("confirmPassword")}
           />
-          <Button type="submit" fullWidth loading={isSubmitting} style={{ marginTop: "0.5rem" }}>
+          <Button
+            type="submit"
+            fullWidth
+            loading={isSubmitting}
+            style={{ marginTop: "0.5rem" }}
+          >
             Criar Conta
           </Button>
         </Form>
 
         <Divider>
-          Já tem conta? <Link href="/login">Entrar</Link>
+          Já tem uma conta? <Link href="/login">Entrar</Link>
         </Divider>
       </Card>
     </Page>

@@ -31,7 +31,7 @@ const Page = styled.div`
   overflow: hidden;
 
   &::before {
-    content: '';
+    content: "";
     position: absolute;
     top: -30%;
     left: -20%;
@@ -45,7 +45,7 @@ const Page = styled.div`
   }
 
   &::after {
-    content: '';
+    content: "";
     position: absolute;
     bottom: -20%;
     right: -10%;
@@ -115,7 +115,9 @@ const Divider = styled.p`
   a {
     color: ${theme.colors.primary};
     font-weight: ${theme.typography.fontWeights.medium};
-    &:hover { text-decoration: underline; }
+    &:hover {
+      text-decoration: underline;
+    }
   }
 `;
 
@@ -138,17 +140,32 @@ export default function LoginPage() {
 
   return (
     <Page>
-      {toastMsg && <Toast message={toastMsg} type="error" onClose={() => setToastMsg("")} />}
+      {toastMsg && (
+        <Toast
+          message={toastMsg}
+          type="error"
+          onClose={() => setToastMsg("")}
+        />
+      )}
       <Card>
         <LogoArea>
           <LogoIcon>
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <svg
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="white"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
               <path d="M9 11l3 3L22 4" />
               <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" />
             </svg>
           </LogoIcon>
           <Title>Bem-vindo de volta</Title>
-          <Subtitle>Entre na sua conta para continuar</Subtitle>
+          <Subtitle>Faça login para acessar suas tarefas</Subtitle>
         </LogoArea>
 
         <Form onSubmit={handleSubmit(onSubmit)}>
@@ -159,7 +176,16 @@ export default function LoginPage() {
             placeholder="seu@email.com"
             error={errors.email?.message}
             icon={
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
                 <polyline points="22,6 12,13 2,6" />
               </svg>
@@ -173,20 +199,34 @@ export default function LoginPage() {
             placeholder="••••••••"
             error={errors.password?.message}
             icon={
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
                 <path d="M7 11V7a5 5 0 0110 0v4" />
               </svg>
             }
             {...register("password")}
           />
-          <Button type="submit" fullWidth loading={isSubmitting} style={{ marginTop: "0.5rem" }}>
+          <Button
+            type="submit"
+            fullWidth
+            loading={isSubmitting}
+            style={{ marginTop: "0.5rem" }}
+          >
             Entrar
           </Button>
         </Form>
 
         <Divider>
-          Não tem conta? <Link href="/register">Cadastre-se</Link>
+          Não tem uma conta? <Link href="/register">Cadastre-se</Link>
         </Divider>
       </Card>
     </Page>
